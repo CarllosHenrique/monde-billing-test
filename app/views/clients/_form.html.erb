@@ -1,0 +1,33 @@
+<%= form_with(model: client, class: "space-y-6") do |f| %>
+  <div>
+    <%= f.label :name, t("clients.form.name"), class: "block mb-2 text-sm font-medium text-gray-900" %>
+    <%= f.text_field :name, required: true,
+                     class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5" %>
+  </div>
+
+  <div>
+    <%= f.label :email, t("clients.form.email"), class: "block mb-2 text-sm font-medium text-gray-900" %>
+    <%= f.email_field :email, required: true,
+                      class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5" %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <%= f.label :due_day, t("clients.form.due_day"), class: "block mb-2 text-sm font-medium text-gray-900" %>
+      <%= f.number_field :due_day, in: 1..31, required: true,
+                         class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5" %>
+      <p class="mt-1 text-xs text-gray-500"><%= t("clients.form.hint_due_day") %></p>
+    </div>
+
+    <div>
+      <%= f.label :payment_method_key, t("clients.form.payment_method"), class: "block mb-2 text-sm font-medium text-gray-900" %>
+      <%= f.select :payment_method_key, payment_method_options, {},
+                   class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5" %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= f.submit t("clients.form.save"),
+                 class: "text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5" %>
+  </div>
+<% end %>
